@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#1a1a2e">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>Tic Tac Toe</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="app">
+
+        <!-- Header -->
+        <header class="header">
+            <h1 class="title">
+                <i class="fa-solid fa-x"></i>
+                <span>Tic Tac Toe</span>
+                <i class="fa-regular fa-circle"></i>
+            </h1>
+        </header>
+
+        <!-- Game Mode Selection -->
+        <div class="mode-selection" id="modeSelection">
+            <h2>Select Game Mode</h2>
+            <div class="mode-buttons">
+                <button class="mode-btn" data-mode="twoPlayer">
+                    <i class="fa-solid fa-user-group"></i>
+                    <span>Two Players</span>
+                    <small>Play with a friend</small>
+                </button>
+                <button class="mode-btn" data-mode="aiEasy">
+                    <i class="fa-solid fa-robot"></i>
+                    <span>vs AI (Easy)</span>
+                    <small>Perfect for beginners</small>
+                </button>
+                <button class="mode-btn" data-mode="aiHard">
+                    <i class="fa-solid fa-brain"></i>
+                    <span>vs AI (Hard)</span>
+                    <small>Unbeatable AI</small>
+                </button>
+            </div>
+        </div>
+
+        <!-- Game Container -->
+        <div class="game-container hidden" id="gameContainer">
+
+            <!-- Game Info -->
+            <div class="game-info">
+                <div class="player-turn" id="playerTurn">
+                    <span class="turn-indicator" id="turnIndicator">
+                        <i class="fa-solid fa-x"></i>
+                    </span>
+                    <span id="turnText">Player X's Turn</span>
+                </div>
+                <button class="icon-btn" id="menuBtn" aria-label="Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+
+            <!-- Score Board -->
+            <div class="score-board">
+                <div class="score-card x-score">
+                    <i class="fa-solid fa-x"></i>
+                    <span class="score-label" id="playerXLabel">Player X</span>
+                    <span class="score-value" id="xScore">0</span>
+                </div>
+                <div class="score-card draw-score">
+                    <i class="fa-solid fa-hand-peace"></i>
+                    <span class="score-label">Draws</span>
+                    <span class="score-value" id="drawScore">0</span>
+                </div>
+                <div class="score-card o-score">
+                    <i class="fa-regular fa-circle"></i>
+                    <span class="score-label" id="playerOLabel">Player O</span>
+                    <span class="score-value" id="oScore">0</span>
+                </div>
+            </div>
+
+            <!-- Game Board -->
+            <div class="board-container">
+                <div class="board" id="board">
+                    <div class="cell" data-index="0"></div>
+                    <div class="cell" data-index="1"></div>
+                    <div class="cell" data-index="2"></div>
+                    <div class="cell" data-index="3"></div>
+                    <div class="cell" data-index="4"></div>
+                    <div class="cell" data-index="5"></div>
+                    <div class="cell" data-index="6"></div>
+                    <div class="cell" data-index="7"></div>
+                    <div class="cell" data-index="8"></div>
+                </div>
+
+                <!-- Win Line Canvas -->
+                <canvas id="winLine" class="win-line"></canvas>
+            </div>
+
+            <!-- Game Controls -->
+            <div class="game-controls">
+                <button class="btn primary" id="resetBtn">
+                    <i class="fa-solid fa-rotate-left"></i> New Game
+                </button>
+                <button class="btn secondary" id="changeModeBtn">
+                    <i class="fa-solid fa-arrow-left"></i> Change Mode
+                </button>
+            </div>
+        </div>
+
+        <!-- Game Over Modal -->
+        <div class="modal hidden" id="gameOverModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="gameOverTitle">Game Over</h2>
+                </div>
+                <div class="modal-body">
+                    <div class="winner-display" id="winnerDisplay">
+                        <i class="fa-solid fa-x"></i>
+                        <span id="winnerText">Player X Wins!</span>
+                    </div>
+                    <div class="modal-actions">
+                        <button class="btn primary" id="playAgainModalBtn">
+                            <i class="fa-solid fa-play"></i> Play Again
+                        </button>
+                        <button class="btn secondary" id="menuModalBtn">
+                            <i class="fa-solid fa-bars"></i> Main Menu
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast Notification -->
+        <div class="toast hidden" id="toast">
+            <span id="toastMessage"></span>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+
+</html>
